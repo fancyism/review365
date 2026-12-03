@@ -1,3 +1,4 @@
+import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
@@ -9,5 +10,16 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.
 
 export default defineConfig({
   envDir: rootDir,
-  plugins: [tailwindcss(), sveltekit(), githubOAuthDevPlugin()],
+  plugins: [
+    tailwindcss(),
+    sveltekit({
+      adapter: adapter({
+        fallback: "index.html",
+      }),
+      alias: {
+        $lib: "src/lib",
+      },
+    }),
+    githubOAuthDevPlugin(),
+  ],
 });
