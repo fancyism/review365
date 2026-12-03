@@ -5,18 +5,19 @@
 // localStorage) still loads with no network at all, not just when the
 // GitHub/GitLab API is slow or unreachable.
 
-import { build, files, version } from "$service-worker";
+import { version } from "$app/env";
+import { assets, immutable } from "$app/manifest";
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 
 const CACHE = `review365-${version}`;
-const ASSETS = new Set([...build, ...files]);
+const ASSETS = new Set([...immutable, ...assets]);
 
 sw.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(build))
+      .then((cache) => cache.addAll(immutable))
       .then(() => sw.skipWaiting()),
   );
 });
